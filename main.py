@@ -1,16 +1,16 @@
 import sys
-from turtle import update
 
 import pygame
 from pygame.constants import QUIT
 from pygame.sprite import Group
 
+import asteroidfield
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
-import asteroidfield
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
-from logger import log_state,log_event
+from logger import log_event, log_state
 from player import Player
+from shot import Shot
 
 
 def main():
@@ -22,9 +22,11 @@ def main():
     updatable = Group()
     drawable = Group()
     asteroids = Group()
+    shots = Group()
     Player.containers = (updatable, drawable)
-    Asteroid.containers = (asteroids,updatable,drawable)
-    AsteroidField.containers = (updatable)
+    Asteroid.containers = (asteroids, updatable, drawable)
+    Shot.containers = (shots,updatable,drawable)
+    AsteroidField.containers = updatable
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     asteroidfield = AsteroidField()
     clock = pygame.time.Clock()
